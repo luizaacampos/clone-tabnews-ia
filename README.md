@@ -1,4 +1,4 @@
-# Túnel do tempo
+# TabNews — Em construção
 
 Site em Next.js 16.2.12 com App Router, React e CSS puro.
 Requer Node.js 20.9 ou superior.
@@ -18,6 +18,8 @@ npm start
 ```
 
 - `app/layout.js`: idioma e metadados.
-- `app/page.js`: página e interação de revelar a lembrança.
+- `app/page.js`: página inicial renderizada enquanto a contagem é consultada na API pública do TabNews a cada acesso, sem cache do Next.js.
+- `app/celebration.js`: confete com `react-confetti` carregado sob demanda, respeitando a preferência por movimento reduzido.
 - `app/globals.css`: estilos e animações.
-- `public/memoria.jpeg`: fotografia.
+
+A contagem usa o cabeçalho `x-pagination-total-rows` de `https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1`. Se a API falhar ou demorar mais de oito segundos, a página apresenta uma mensagem de indisponibilidade.

@@ -1,74 +1,72 @@
-"use client";
+import { Suspense } from "react";
+import Celebration from "./celebration";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import photo from "../public/memoria.jpeg";
+export const dynamic = "force-dynamic";
+
+async function getPublishedContentsTotal() {
+  try {
+    const response = await fetch(
+      "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1",
+      { cache: "no-store", signal: AbortSignal.timeout(8000) },
+    );
+    if (!response.ok) return null;
+
+    const total = response.headers.get("x-pagination-total-rows");
+    if (total === null || !/^\d+$/.test(total)) return null;
+
+    const count = Number(total);
+    return Number.isSafeInteger(count) ? count : null;
+  } catch {
+    return null;
+  }
+}
+
+async function ContentsCount({ totalPromise }) {
+  const total = await totalPromise;
+
+  return (
+    <p className="count">
+      {total === null ? (
+        "Não foi possível consultar o total de conteúdos agora."
+      ) : (
+        <><strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no TabNews</>
+      )}
+    </p>
+  );
+}
+
+async function ContentsStatus({ totalPromise }) {
+  const total = await totalPromise;
+
+  return (
+    <div className="status">
+      {total === null ? "Contagem temporariamente indisponível." : "Atualizado a cada visita."}
+    </div>
+  );
+}
 
 export default function Home() {
-  const [opened, setOpened] = useState(false);
-  const [hearts, setHearts] = useState([]);
-  const memoryRef = useRef(null);
-
-  useEffect(() => {
-    if (!opened) return;
-    memoryRef.current.focus({ preventScroll: true });
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let id = 0;
-    function dropHeart() {
-      const heart = {
-        id: id++,
-        symbol: ["♥", "♡", "❤"][Math.floor(Math.random() * 3)],
-        style: {
-          left: `${Math.random() * 100}%`,
-          fontSize: `${16 + Math.random() * 28}px`,
-          animationDuration: `${3 + Math.random() * 4}s`,
-          "--drift": `${Math.random() * 160 - 80}px`,
-          "--rotation": `${Math.random() * 100 - 50}deg`,
-        },
-      };
-      setHearts((current) => [...current, heart]);
-    }
-    dropHeart();
-    const rainTimer = setInterval(dropHeart, 110);
-    const stopTimer = setTimeout(() => clearInterval(rainTimer), 10000);
-    return () => {
-      clearInterval(rainTimer);
-      clearTimeout(stopTimer);
-    };
-  }, [opened]);
+  const totalPromise = getPublishedContentsTotal();
 
   return (
     <>
-      <div id="hearts" aria-hidden="true">
-        {hearts.map((heart) => (
-          <span key={heart.id} className="heart" style={heart.style}
-            onAnimationEnd={() => setHearts((current) => current.filter(({ id }) => id !== heart.id))}>
-            {heart.symbol}
-          </span>
-        ))}
-      </div>
+      <Celebration />
       <main>
-        <div className="eyebrow">★ UMA VIAGEM NO TEMPO ★</div>
-        <section className="window" aria-label="Túnel do tempo">
-          <div className="titlebar"><span>♥ tunel_do_tempo.exe</span><span className="window-controls" aria-hidden="true">_ □ ×</span></div>
+        <div className="brand">TabNews<span aria-hidden="true">.</span></div>
+        <section className="panel" aria-labelledby="page-title">
           <div className="content">
-            <div id="invitation" hidden={opened}>
-            <p className="sparkles" aria-hidden="true">✧ ♥ ✧</p>
-            <h1>Saudade tem um link.</h1>
-            <p className="intro">uma lembrança está esperando por você...</p>
-            <button type="button" onClick={() => setOpened(true)} aria-controls="memory" aria-expanded={opened}>CLIQUE AQUI</button>
-            <p className="hint">&gt;&gt; um clique para voltar no tempo &lt;&lt;</p>
-            </div>
-            <div id="memory" ref={memoryRef} tabIndex={-1} hidden={!opened} className={opened ? "revealed" : undefined}>
-              <figure className="photo"><Image src={photo} alt="Uma lembrança especial de outros tempos" sizes="(max-width: 560px) 100vw, 440px" /></figure>
-              <p className="caption">direto do túnel do tempo...</p>
-              <p className="since">since 2011</p>
-            </div>
+            <p className="badge"><span aria-hidden="true" />Um novo lugar na internet</p>
+            <h1 id="page-title">Em construção</h1>
+            <p className="intro">Estamos neste momento construindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto</p>
+            <Suspense fallback={<p className="count">Consultando o total de conteúdos…</p>}>
+              <ContentsCount totalPromise={totalPromise} />
+            </Suspense>
+            <a className="official-link" href="https://www.tabnews.com.br/">Visite o site oficial do TabNews ↗</a>
           </div>
-          <div className="status" id="status" role="status">{opened ? "♥ Conectado às melhores lembranças. Desde 2011." : "♥ Pronto. Aguardando um pouquinho de nostalgia."}</div>
+          <Suspense fallback={<div className="status" aria-hidden="true" />}>
+            <ContentsStatus totalPromise={totalPromise} />
+          </Suspense>
         </section>
-        <p className="footer">feito de pixels, memórias e corações<br />♡ best viewed with a little saudade ♡</p>
       </main>
     </>
   );

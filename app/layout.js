@@ -1,11 +1,12 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "♥ Túnel do tempo ♥",
+  title: "TabNews | Em construção",
+  description: "Estamos construindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto.",
 };
 
 export const viewport = {
-  themeColor: "#080b38",
+  themeColor: "#f8fafc",
 };
 
 export default function RootLayout({ children }) {
