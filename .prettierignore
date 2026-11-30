@@ -1,0 +1,9 @@
+/build/
+/next-env.d.ts
+/package-lock.json
+
+/.agents/
+/.aws/
+/.claude/
+/.codex/
+/skills-lock.json

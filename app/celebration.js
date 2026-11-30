@@ -8,19 +8,26 @@ export default function Celebration() {
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
-    if (finished || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      finished ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
 
     let active = true;
-    const resize = () => setSize({ width: window.innerWidth, height: window.innerHeight });
+    const resize = () =>
+      setSize({ width: window.innerWidth, height: window.innerHeight });
 
-    import("react-confetti").then(({ default: Confetti }) => {
-      if (!active) return;
-      resize();
-      window.addEventListener("resize", resize);
-      setConfetti(() => Confetti);
-    }).catch(() => {
-      // A página continua disponível se o efeito visual não carregar.
-    });
+    import("react-confetti")
+      .then(({ default: Confetti }) => {
+        if (!active) return;
+        resize();
+        window.addEventListener("resize", resize);
+        setConfetti(() => Confetti);
+      })
+      .catch(() => {
+        // A página continua disponível se o efeito visual não carregar.
+      });
 
     return () => {
       active = false;

@@ -10,6 +10,15 @@ npm run dev
 
 Acesse http://localhost:3000.
 
+Para verificar o código com ESLint:
+
+```sh
+npm run lint
+```
+
+Use `npm run format` para formatar os arquivos com Prettier e
+`npm run format:check` para verificar a formatação.
+
 Para executar em produção:
 
 ```sh

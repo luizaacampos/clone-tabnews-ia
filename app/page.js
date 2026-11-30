@@ -29,7 +29,10 @@ async function ContentsCount({ totalPromise }) {
       {total === null ? (
         "Não foi possível consultar o total de conteúdos agora."
       ) : (
-        <><strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no TabNews</>
+        <>
+          <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados
+          no TabNews
+        </>
       )}
     </p>
   );
@@ -40,7 +43,9 @@ async function ContentsStatus({ totalPromise }) {
 
   return (
     <div className="status">
-      {total === null ? "Contagem temporariamente indisponível." : "Atualizado a cada visita."}
+      {total === null
+        ? "Contagem temporariamente indisponível."
+        : "Atualizado a cada visita."}
     </div>
   );
 }
@@ -52,16 +57,31 @@ export default function Home() {
     <>
       <Celebration />
       <main>
-        <div className="brand">TabNews<span aria-hidden="true">.</span></div>
+        <div className="brand">
+          TabNews<span aria-hidden="true">.</span>
+        </div>
         <section className="panel" aria-labelledby="page-title">
           <div className="content">
-            <p className="badge"><span aria-hidden="true" />Um novo lugar na internet</p>
+            <p className="badge">
+              <span aria-hidden="true" />
+              Um novo lugar na internet
+            </p>
             <h1 id="page-title">Em construção</h1>
-            <p className="intro">Estamos neste momento construindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto</p>
-            <Suspense fallback={<p className="count">Consultando o total de conteúdos…</p>}>
+            <p className="intro">
+              Estamos neste momento construindo o TabNews, um lugar na internet
+              para quem trabalha com tecnologia e precisa consumir conteúdos com
+              valor concreto
+            </p>
+            <Suspense
+              fallback={
+                <p className="count">Consultando o total de conteúdos…</p>
+              }
+            >
               <ContentsCount totalPromise={totalPromise} />
             </Suspense>
-            <a className="official-link" href="https://www.tabnews.com.br/">Visite o site oficial do TabNews ↗</a>
+            <a className="official-link" href="https://www.tabnews.com.br/">
+              Visite o site oficial do TabNews ↗
+            </a>
           </div>
           <Suspense fallback={<div className="status" aria-hidden="true" />}>
             <ContentsStatus totalPromise={totalPromise} />
