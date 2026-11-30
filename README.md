@@ -19,6 +19,12 @@ npm run lint
 Use `npm run format` para formatar os arquivos com Prettier e
 `npm run format:check` para verificar a formatação.
 
+O `npm install` ativa o hook de pre-commit. O hook executa o ESLint nos
+arquivos JavaScript e TypeScript adicionados ao stage e o Prettier nos
+arquivos do stage com formato reconhecido. Se uma verificação falhar,
+o commit é bloqueado até que você corrija o arquivo e rode `git add`
+novamente.
+
 Para executar em produção:
 
 ```sh
