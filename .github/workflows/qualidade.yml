@@ -17,6 +17,8 @@ jobs:
             script: lint
           - nome: Prettier
             script: format:check
+          - nome: Vitest
+            script: test
     env:
       HUSKY: "0"
     steps:

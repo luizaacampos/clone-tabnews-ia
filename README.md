@@ -19,6 +19,11 @@ npm run lint
 Use `npm run format` para formatar os arquivos com Prettier e
 `npm run format:check` para verificar a formatação.
 
+Execute `npm test` para gerar o build de produção e rodar os testes HTTP com
+Vitest. O comando inicia o servidor em uma porta local livre, verifica se a home
+retorna 200 com o título “Em construção” e se uma rota inexistente retorna 404.
+Ao final, o Vitest encerra o servidor, inclusive se um teste falhar.
+
 O `npm install` ativa o hook de pre-commit. O hook executa o ESLint nos
 arquivos JavaScript e TypeScript adicionados ao stage e o Prettier nos
 arquivos do stage com formato reconhecido. Se uma verificação falhar,
