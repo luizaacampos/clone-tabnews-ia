@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "npm run build && vitest run"
   },
   "dependencies": {
     "next": "16.2.12",
@@ -33,6 +34,8 @@
     "eslint-config-prettier": "10.1.9",
     "husky": "9.1.7",
     "lint-staged": "15.5.2",
-    "prettier": "3.10.1"
+    "prettier": "3.10.1",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
   }
 }
