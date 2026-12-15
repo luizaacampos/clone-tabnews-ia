@@ -36,6 +36,13 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Configurar PostgreSQL para os testes
+        if: matrix.verificacao.script == 'test'
+        run: |
+          echo "POSTGRES_USER=tunel" > .env.development
+          echo "POSTGRES_DB=tunel_do_tempo" >> .env.development
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> .env.development
+
       - name: Executar ${{ matrix.verificacao.nome }}
         env:
           NPM_SCRIPT: ${{ matrix.verificacao.script }}
