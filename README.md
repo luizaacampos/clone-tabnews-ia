@@ -5,6 +5,7 @@ Requer Node.js 20.9 ou superior.
 
 ```sh
 npm install
+docker compose up -d --wait postgres
 npm run dev
 ```
 
@@ -19,10 +20,16 @@ npm run lint
 Use `npm run format` para formatar os arquivos com Prettier e
 `npm run format:check` para verificar a formatação.
 
-Execute `npm test` para gerar o build de produção e rodar os testes HTTP com
-Vitest. O comando inicia o servidor em uma porta local livre, verifica se a home
-retorna 200 com o título “Em construção” e se uma rota inexistente retorna 404.
-Ao final, o Vitest encerra o servidor, inclusive se um teste falhar.
+O banco local requer Docker Compose e usa as credenciais de
+`.env.development`. A rota `GET /api/v1/status` retorna a hora UTC em
+`updated_at` e, em `dependencies.database`, a versão do PostgreSQL, o limite
+de conexões do servidor e o total de conexões de clientes no banco atual,
+incluindo a conexão da consulta.
+
+Execute `npm test` para iniciar o PostgreSQL, gerar o build de produção e
+rodar os testes E2E com Vitest. A suíte verifica a home, a rota de status e
+uma URL inexistente. Ao final, o servidor HTTP é encerrado e o banco continua
+disponível. Use `docker compose stop postgres` para pará-lo.
 
 O `npm install` ativa o hook de pre-commit. O hook executa o ESLint nos
 arquivos JavaScript e TypeScript adicionados ao stage e o Prettier nos

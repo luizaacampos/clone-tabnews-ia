@@ -10,3 +10,8 @@ brasileiro.
 - Consulte o `package.json` para scripts, dependências e requisitos de ambiente.
 - Verifique o código para conhecer a estrutura e as funcionalidades antes de
   fazer alterações.
+
+## Testes
+
+- Toda rota deve ter um teste E2E que faça requisições HTTP ao servidor real
+  e use o PostgreSQL real, sem mocks do servidor ou do banco de dados.
