@@ -89,3 +89,8 @@ test("GET /api/v1/status retorna a hora atual e os dados reais do PostgreSQL", a
     await client.end();
   }
 });
+
+test("consulta o status sem verificar a resposta", async () => {
+  const response = await fetch(`${baseUrl}/api/v1/status`);
+  await response.json();
+});
