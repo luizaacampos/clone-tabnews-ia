@@ -26,6 +26,11 @@ O banco local requer Docker Compose e usa as credenciais de
 de conexões do servidor e o total de conexões de clientes no banco atual,
 incluindo a conexão da consulta.
 
+Com `DATABASE_URL` definida, a rota usa essa URL com SSL por padrão e ignora
+as variáveis `POSTGRES_*`. O parâmetro `sslmode` da URL prevalece sobre o
+padrão. Para o PostgreSQL local sem SSL, use `sslmode=disable` na URL ou
+deixe `DATABASE_URL` vazia.
+
 Execute `npm test` para iniciar o PostgreSQL, gerar o build de produção e
 rodar os testes E2E com Vitest. A suíte verifica a home, a rota de status e
 uma URL inexistente. Ao final, o servidor HTTP é encerrado e o banco continua
