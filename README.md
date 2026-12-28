@@ -1,7 +1,7 @@
 # TabNews — Em construção
 
 Site em Next.js 16.2.12 com App Router, React e CSS puro.
-Requer Node.js 20.9 ou superior.
+Requer Node.js 26.x. Com o nvm, execute `nvm install` na raiz do projeto.
 
 ```sh
 npm install

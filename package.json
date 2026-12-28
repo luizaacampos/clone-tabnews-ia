@@ -20,7 +20,7 @@
     "react-dom": "^19.2.0"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "26"
   },
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
